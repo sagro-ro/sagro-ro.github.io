@@ -9,7 +9,7 @@ describe('confirmed Sagro identity', () => {
     expect(site.phoneHref).toBe('tel:+40762910030');
     expect(site.email).toBe('contact@sagro.ro');
     expect(site.emailHref).toBe('mailto:contact@sagro.ro');
-    expect(site.address).toBe('Str. Primăverii 161, Poiana Mare, Dolj');
+    expect(site.address).toBe('Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj');
     expect(site.projectDisclaimer).toBe('Localități cu implementări Sagro. Marcajele grupează implementările pe județe.');
   });
 });

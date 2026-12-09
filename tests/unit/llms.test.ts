@@ -34,7 +34,7 @@ describe('curated llms.txt', () => {
     expect(content).toContain('evaluare, diagnostic, verificări periodice și intervenții tehnice');
     expect(content).toContain('## Contact');
     expect(content).toContain(site.legalName);
-    expect(content).toContain('Str. Primăverii 161, Poiana Mare, Dolj');
+    expect(content).toContain('Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj');
     expect(content).toContain(site.phoneDisplay);
     expect(content).toContain(site.email);
     expect(content).toContain('Formularul online nu este conectat');

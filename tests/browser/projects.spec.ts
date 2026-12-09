@@ -46,7 +46,7 @@ test('project locality page presents production context and links back to each c
   const content = page.locator('main');
   await expect(content).toContainText(productionNote);
   await expect(content).not.toContainText(/furnizate pentru această actualizare|revizuit\w* editorial|nu este o verificare independentă|singurele locuri furnizate/i);
-  await expect(content).not.toContainText(/Poiana Mare|Predești|Craiova|latitude|longitude|hectare instalate|\d+% economii|două sezoane|material istoric/i);
+  await expect(content).not.toContainText(/Poiana Mare|Pielești|Predești|Craiova|latitude|longitude|hectare instalate|\d+% economii|două sezoane|material istoric/i);
   await expect(content.locator('[data-project-evidence]')).toHaveCount(6);
 
   for (const project of projects) {

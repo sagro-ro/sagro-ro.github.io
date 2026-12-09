@@ -32,6 +32,23 @@ test('indexed content and legal pages have unique Romanian metadata and valid sh
   }
 });
 
+test('public shell, contact and privacy pages publish the current registered address', async ({ page }) => {
+  const registeredAddress = 'Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj';
+
+  for (const route of ['/', '/contact/', '/politica-confidentialitate/']) {
+    const response = await page.goto(route);
+    expect(response?.status(), route).toBe(200);
+    await expect(page.locator('.mobile-menu')).toContainText(registeredAddress);
+    await expect(page.locator('.site-footer')).toContainText(registeredAddress);
+    await expect(page.locator('main')).not.toContainText('Str. Primăverii 161');
+  }
+
+  await page.goto('/contact/');
+  await expect(page.locator('main')).toContainText(registeredAddress);
+  await page.goto('/politica-confidentialitate/');
+  await expect(page.locator('main')).toContainText(`cu sediul în ${registeredAddress}`);
+});
+
 test('four routes have exact unique titles without a duplicate Sagro suffix', async ({ page }) => {
   const expectedTitles = {
     '/sisteme-irigatii/': 'Sisteme de irigații proiectate pentru terenul fermei | Sagro Irigații',
@@ -68,8 +85,8 @@ test('LocalBusiness JSON-LD uses verified facts without unsupported business cla
   });
   expect(schema.address).toEqual({
     '@type': 'PostalAddress',
-    streetAddress: 'Str. Primăverii 161',
-    addressLocality: 'Poiana Mare',
+    streetAddress: 'Strada Prelungirea Calea București nr. 144C',
+    addressLocality: 'Pielești',
     addressRegion: 'Dolj',
     addressCountry: 'RO',
   });

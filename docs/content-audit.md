@@ -22,7 +22,7 @@ The single evidence source for all three projects is https://sagro.ro/pages/sist
 - Ferma Baciu — explicitly documented as Ialomita; two seasons of Zimmatic use and reported configuration/installation support.
 - Patino Robot — explicitly documented as Constanta; reported analysis and working method, with Zimmatic proposed through commissioning.
 
-Only bundled IDs `ro-cl`, `ro-il`, and `ro-ct` are used. These are approximate county areas, never exact farms. Poiana Mare, Predești, and Craiova are business/contact addresses, not installation evidence. Generic project gallery photographs have no reliable location captions and cannot be geolocated or assigned one-to-one to testimonials.
+Only bundled IDs `ro-cl`, `ro-il`, and `ro-ct` are used. These are approximate county areas, never exact farms. The registered business address (Pielești; formerly Poiana Mare), Predești, and Craiova are business/contact addresses, not installation evidence. Generic project gallery photographs have no reliable location captions and cannot be geolocated or assigned one-to-one to testimonials.
 
 ## Material deliberately removed
 
@@ -61,3 +61,7 @@ Project cards now point to an owner-controlled source-context page rather than i
 The site owner supplied two local files, now `src/assets/projects/olt/olt1.jpeg` and `olt2.jpeg`, for a county-level Olt gallery. No external source URL was supplied or created. The delivery path does not independently establish copyright ownership, equipment provenance, commissioning, a customer relationship, or project results.
 
 The photographs are associated only with the existing Olt county record through `src/data/county-media.ts`; neither the locality list nor the five-field `Project` schema changed. In particular, the photographs are not assigned to Corabia or Vișina and do not identify exact premises or coordinates. Their reviewed descriptions are limited to visible irrigation equipment and the owner-supplied county attribution. This gallery is not independent project verification.
+
+## Registered company address update — 9 decembrie 2026
+
+The site owner instructed that the registered company address changed from **Str. Primăverii 161, Poiana Mare, Dolj** to **Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj**. The public header, footer, contact page, privacy page, generated `llms.txt`, and LocalBusiness structured data now use the new address. `addressLocality` is recorded as `Pielești` and `addressRegion` as `Dolj`; no postal code, coordinates, opening hours, or service-area guarantee was added. This remains a business/contact detail, not installation evidence for the supplied locality list.

@@ -4,10 +4,29 @@
 **Previous verification including GitHub Pages preparation:** 2026-11-23
 **Previous discovery-readiness verification:** 2026-11-24
 **Previous county-grouped locality-map verification:** 2026-11-24
-**Latest supplied county-photo gallery verification:** 2026-11-25
-**Scope:** the complete standalone Astro implementation in the isolated discovery-readiness worktree, including the supplied six-county/13-locality map, county-level Olt photographs, source, unit/data checks, real Chromium interaction, responsive layouts, production output, current content provenance, and visual evidence.
+**Previous supplied county-photo gallery verification:** 2026-11-25
+**Latest registered-address verification:** 2026-12-09
+**Scope:** the complete standalone Astro implementation in the isolated discovery-readiness worktree, including the supplied six-county/13-locality map, county-level Olt photographs, the registered company address, source, unit/data checks, real Chromium interaction, responsive layouts, production output, current content provenance, and visual evidence.
 
 This is a local implementation and verification record. It is not evidence of production deployment, live enquiry delivery, host-level redirects, or accessibility certification. The first dated section below is the current result. Every later section retains earlier observations and historical counts; in particular, the former three-project stories, their source statements, and their test totals are historical and are not evidence for the supplied locality list.
+
+## Registered company address verification — 2026-12-09
+
+The site owner supplied the updated registered business address **Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj**, superseding **Str. Primăverii 161, Poiana Mare, Dolj**. `src/data/site.ts` remains the single display source for the mobile-menu panel, footer, contact page, privacy page, and generated `llms.txt`. The LocalBusiness JSON-LD in `src/components/site/SeoMeta.astro` records `streetAddress: Strada Prelungirea Calea București nr. 144C`, `addressLocality: Pielești`, `addressRegion: Dolj`, and `addressCountry: RO`; no postal code, coordinates, opening hours, or service-area claim was added. The new address is a business/contact detail and is not presented as installation evidence for the supplied locality list.
+
+RED evidence preceded the production change: the exact-identity data test and `llms.txt` test failed against the old value, and the JSON-LD browser assertion reported the former `Poiana Mare` locality and `Str. Primăverii 161` street. A new browser regression asserts the literal new address in the mobile-menu panel, site footer, both contact/privacy main regions, and the absence of the former street on `/`, `/contact/`, and `/politica-confidentialitate/`; it was re-checked by temporarily restoring the old value, where it failed with `Received string: "...Str. Primăverii 161, Poiana Mare, Dolj..."`, and then passed again after restoration.
+
+The final fresh checks exited successfully:
+
+| Command | Observed result |
+| --- | --- |
+| `npm run typecheck` | **86 files checked; 0 errors, 0 warnings, 0 hints**. |
+| `npm test` | **16 test files and 113/113 tests passed**, including the updated data identity, generated `llms.txt`, and negative project-content guards. |
+| `npm run build` | **9 Astro pages built** with the new address in the public output. |
+| `npx playwright test` | **100/100 Chromium tests passed**, including the new registered-address regression and the complete pre-existing suite. |
+| `npm run test:a11y` | **18/18 scoped axe cases passed**, with no serious or critical violations in the tested landmarks/open components. |
+
+This section records the local pre-release gate for the change. No Search Console action or external form action was performed; the release commit and deployment are recorded in git history and in the live output.
 
 ## Supplied Olt county-photo gallery verification — 2026-11-25
 

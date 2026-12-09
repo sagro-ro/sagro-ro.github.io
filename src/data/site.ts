@@ -8,7 +8,7 @@ export const site = {
   phoneHref: 'tel:+40762910030',
   email: 'contact@sagro.ro',
   emailHref: 'mailto:contact@sagro.ro',
-  address: 'Str. Primăverii 161, Poiana Mare, Dolj',
+  address: 'Strada Prelungirea Calea București nr. 144C, comuna Pielești, județul Dolj',
   projectDisclaimer:
     'Localități cu implementări Sagro. Marcajele grupează implementările pe județe.',
 } as const;
